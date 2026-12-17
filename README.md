@@ -6,7 +6,7 @@
 - 客户端伴侣接管粒子物理、颜色渐变与渲染，网络数据量较原版粒子命令减少 99% 以上；
 - 配套可视化演出编辑器 **[BetterDynFirework Studio](https://github.com/shengww123/BetterDynFirework-Studio)** 可图形化编排整场烟花并一键导出可直接部署的数据包。
 
-> 本项目基于 GPL-3.0 开源的 DynFirework / DynFirework Mod 改造并扩展为「Paper 插件 + Fabric 客户端伴侣」混合架构，现已统一采用 **BetterDynFirework** 名称。
+> 本项目基于 GPL-3.0 开源的 DynFirework / DynFirework Mod 改造并扩展为「Paper 插件 + Fabric 客户端伴侣」混合架构。
 >
 > **下载发布包**：[GitHub Releases · v2.2.0](https://github.com/shengww123/BetterDynFirework/releases/tag/v2.2.0)
 
@@ -236,5 +236,5 @@ python tools\adapt_datapack.py path\to\DynFirework\dist ..\dist-adapted-1.21.11 
 ## 许可证与致谢
 
 - 本项目以 **GPL-3.0** 许可证发布，详见 [LICENSE](LICENSE)。
-- 感谢原 **DynFirework**（数据包/烟花设计，作者 TianKong_y 与贡献者）与 **DynFirework Mod**（Fabric 粒子物理与渲染实现）的开源工作；BetterDynFirework 在其基础上完成 Paper 插件化、双 MC 版本适配、协议重构与品牌统一。
+- 感谢原 **DynFirework**（数据包/烟花设计，作者 TianKong_y）与 **DynFirework Mod**（Fabric 粒子物理与渲染实现）的开源工作；BetterDynFirework 在其基础上完成 Paper 插件化与双 MC 版本适配。
 - 配套可视化编辑器：[BetterDynFirework Studio](https://github.com/shengww123/BetterDynFirework-Studio)
