@@ -2,7 +2,6 @@ package com.betterdynfirework.client.network;
 
 import com.betterdynfirework.client.BetterDynFireworkClient;
 import com.betterdynfirework.client.particle.ParticleScheduler;
-import com.betterdynfirework.client.particle.ParticleType;
 import com.betterdynfirework.client.network.ParticleBatchPayload.ParticleData;
 import net.minecraft.client.Minecraft;
 
