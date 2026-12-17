@@ -1,0 +1,58 @@
+package com.betterdynfirework.paper.protocol;
+
+import java.io.DataOutputStream;
+import java.io.IOException;
+
+/**
+ * Wire-compatible port of the Fabric payload {@code NebulaFireworkPayload}.
+ * Body size: 76 bytes (big-endian primitives only).
+ * Generated from the original CODEC.encode() field order - do not reorder.
+ */
+public record NebulaFireworkPayload(
+        double x,
+        double y,
+        double z,
+        int startR,
+        int startG,
+        int startB,
+        int endR,
+        int endG,
+        int endB,
+        int particleCount,
+        double expansionSpeed,
+        double lifetime,
+        double densityFalloff
+) implements DfPayload {
+
+    public static final String CHANNEL = "better_dynfirework:nebula_firework";
+
+    @Override
+    public String channel() {
+        return CHANNEL;
+    }
+
+    @Override
+    public void write(DataOutputStream out) throws IOException {
+        out.writeDouble(x);
+        out.writeDouble(y);
+        out.writeDouble(z);
+        out.writeInt(startR);
+        out.writeInt(startG);
+        out.writeInt(startB);
+        out.writeInt(endR);
+        out.writeInt(endG);
+        out.writeInt(endB);
+        out.writeInt(particleCount);
+        out.writeDouble(expansionSpeed);
+        out.writeDouble(lifetime);
+        out.writeDouble(densityFalloff);
+    }
+
+    @Override
+    public double distanceSquaredTo(double px, double py, double pz) {
+        double dx = px - x;
+        double dy = py - y;
+        double dz = pz - z;
+        return dx * dx + dy * dy + dz * dz;
+    }
+}

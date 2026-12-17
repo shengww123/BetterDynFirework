@@ -1,0 +1,65 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.betterdynfirework'
+version = project.findProperty('pluginVersion') ?: '2.0.0'
+
+// Target Paper API / Java release / api-version are overridable so the same sources can be built for
+// different server lines. Defaults (see gradle.properties) compile against the Paper 1.21.11 API with
+// Java 21 bytecode, which also runs on Paper 26.4. Override for a 26.4-only build:
+//   ./gradlew build -PpaperApi=io.papermc.paper:paper-api:26.4.build.70-alpha -PjavaRelease=25 -PapiVersion=26.4
+def paperApi = providers.gradleProperty('paperApi')
+        .getOrElse('io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT')
+def javaRelease = providers.gradleProperty('javaRelease').getOrElse('21').toInteger()
+def apiVersion = providers.gradleProperty('apiVersion').getOrElse('1.21.11')
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    compileOnly paperApi
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaRelease)
+    targetCompatibility = JavaVersion.toVersion(javaRelease)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaRelease
+}
+
+processResources {
+    def props = [version: project.version, apiVersion: apiVersion]
+    inputs.properties props
+    filesMatching('paper-plugin.yml') {
+        expand props
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jar {
+    archiveBaseName = 'BetterDynFirework'
+    from(file("../LICENSE"))
+    manifest {
+        attributes(
+                'Implementation-Title': 'BetterDynFirework',
+                'Implementation-Version': project.version,
+                'X-Compiled-Against': paperApi,
+                'X-Java-Release': javaRelease
+        )
+    }
+}

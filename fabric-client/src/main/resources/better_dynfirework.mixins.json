@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.betterdynfirework.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ParticleGroupMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

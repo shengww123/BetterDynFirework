@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "better_dynfirework",
+  "version": "${version}",
+  "name": "BetterDynFirework Client Companion",
+  "description": "Client companion for the BetterDynFirework Paper plugin: receives better_dynfirework:* payloads and renders custom-gradient fireworks locally.",
+  "authors": [
+    "BetterDynFirework Team"
+  ],
+  "license": "GPL-3.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.betterdynfirework.client.BetterDynFireworkClient"
+    ],
+    "main": [
+      "com.betterdynfirework.common.BetterDynFireworkCommon"
+    ]
+  },
+  "mixins": [
+    "better_dynfirework.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

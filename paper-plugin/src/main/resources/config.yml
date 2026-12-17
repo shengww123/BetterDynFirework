@@ -1,0 +1,21 @@
+# BetterDynFirework Paper plugin configuration
+
+broadcast:
+  # Maximum distance (blocks) from the effect/firework coordinates to a player for the player to
+  # receive payloads. Set to 0 or a negative number for no distance limit (matches the original mod,
+  # which broadcast to every player; recommended unless you run a very large server).
+  # The distance is measured from the payload's own fireworks/particle position, NOT from the
+  # command source - /function and /schedule run with a server command source at the world spawn.
+  radius: 0.0
+  # true  = only players in the same world/dimension as the command source receive payloads (recommended:
+  #         payloads carry no dimension id, so other dimensions would render ghost fireworks at the same coords)
+  # false = every online player receives payloads (legacy Fabric mod behaviour)
+  same-world-only: true
+  # true  = only players whose client advertised the payload channel (companion mod installed) receive packets.
+  require-companion-channel: true
+
+limits:
+  # Maximum number of particles accepted by /dfpbatch (124 bytes per particle; protocol hard limit ~8450).
+  max-batch-particles: 4096
+
+debug: false

@@ -1,0 +1,14 @@
+name: BetterDynFirework
+version: '${version}'
+main: com.betterdynfirework.paper.BetterDynFireworkPlugin
+bootstrapper: com.betterdynfirework.paper.BetterDynFireworkBootstrap
+api-version: '${apiVersion}'
+description: BetterDynFirework firework/particle broadcast server (requires the matching BetterDynFirework Fabric companion client)
+authors:
+  - BetterDynFirework
+# Commands are registered through LifecycleEvents.COMMANDS in BetterDynFireworkBootstrap (so datapack
+# functions can use them at server start). Paper plugins do not use a `commands:` section.
+permissions:
+  betterdynfirework.use:
+    description: Allows use of /dfp, /dfp constant, /dfparticle, /dfpbatch, /df <type> and /betterdynfirework
+    default: op

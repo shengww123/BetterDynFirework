@@ -1,0 +1,51 @@
+BetterDynFirework 2.2.0 发布包（支持 Minecraft 1.21.11 与 26.4）
+==============================================================
+
+文件
+----
+1. BetterDynFirework-2.2.0.jar
+   Paper 服务端插件（通用：Paper 1.21.11 与 Paper 26.4 均可）
+   - 编译基准：Paper API 1.21.11-R0.1-SNAPSHOT、Java 21 字节码、api-version '1.21.11'
+   - 插件名：BetterDynFirework；权限节点：betterdynfirework.use（默认 OP）
+   - 放到服务端 plugins/ 目录（需 Java 21+，推荐 Java 25）
+   - 请先删除旧的 DynFireworkPaper-*.jar 与 BetterDynFirework-*.jar（避免重复加载）
+   - 配置：plugins/BetterDynFirework/config.yml
+   - 管理命令：/betterdynfirework status | reload
+   -  fireworks 命令保持兼容：/df <type> ...、/dfp ...、/dfparticle ...、/dfpbatch ...
+
+2. better-dynfirework-client-2.2.0-1.21.11.jar
+   Minecraft 1.21.11 客户端伴侣 Mod（Fabric，mod id: better_dynfirework）
+   - 放到 1.21.11 客户端 .minecraft/mods/
+   - 需要 Minecraft 1.21.11 + Fabric Loader >= 0.18.2 + Fabric API 0.139.5+1.21.11（或更新）
+
+3. better-dynfirework-client-2.2.0-26.4.jar
+   Minecraft 26.4 客户端伴侣 Mod（Fabric，mod id: better_dynfirework）
+   - 放到 26.4 客户端 .minecraft/mods/
+   - 需要 Minecraft 26.4 + Fabric Loader >= 0.20.1 + Fabric API 0.169.4+26.4
+
+注意：
+- 两个客户端 jar 不要放进同一个 mods 文件夹（同一 mod id，仅按 MC 版本区分）。
+- 插件与客户端 Mod 必须同时更新到 2.2.0：2.2.0 起插件通道命名空间改为 better_dynfirework:*，
+  旧的 DynFireworkPaper 2.1.x + dynfirework-client 2.0.x 不能与 2.2.0 混用。
+- 客户端配置文件：.minecraft/config/better-dynfirework-client.json
+
+数据包
+------
+请使用 BetterDynFirework Studio 生成对应 MC 版本的数据包 zip（放入 world/datapacks/），
+在游戏内执行 /function <namespace>:0 开始演出。数据包里的 /df* 命令与 2.2.0 插件完全兼容。
+使用前请清理 world/datapacks/ 中同命名空间的旧包，避免函数冲突。
+
+配置 plugins/BetterDynFirework/config.yml
+-------------------------------------------
+broadcast.radius (默认 0.0 不限；>0 时按特效坐标计算半径)
+broadcast.same-world-only (默认 true)
+broadcast.require-companion-channel (默认 true)
+limits.max-batch-particles (默认 4096)
+debug (默认 false；设为 true 时每次广播在控制台打印发送统计)
+/betterdynfirework status 可查看 Last broadcast: sent/candidates/with-channel 统计
+
+SHA-256
+-------
+879ec818bd361a51b9129b4aba594e627c3f3b48505cd5c2a23fa7a71a586e76  BetterDynFirework-2.2.0.jar
+1e42209d7b5c2b3b7bd95b5b18d6569acaddc0e2e94a0e5244e83a73b047a7bc  better-dynfirework-client-2.2.0-1.21.11.jar
+421542ce67b948a76f7ea334adaee413e46bd4a157afd0727a23472a6b4edaca  better-dynfirework-client-2.2.0-26.4.jar
