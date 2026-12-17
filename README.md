@@ -7,6 +7,8 @@
 - 配套可视化演出编辑器 **[BetterDynFirework Studio](https://github.com/shengww123/BetterDynFirework-Studio)** 可图形化编排整场烟花并一键导出可直接部署的数据包。
 
 > 本项目基于 GPL-3.0 开源的 DynFirework / DynFirework Mod 改造并扩展为「Paper 插件 + Fabric 客户端伴侣」混合架构，现已统一采用 **BetterDynFirework** 名称。
+>
+> **下载发布包**：[GitHub Releases · v2.2.0](https://github.com/shengww123/BetterDynFirework/releases/tag/v2.2.0)
 
 ---
 
