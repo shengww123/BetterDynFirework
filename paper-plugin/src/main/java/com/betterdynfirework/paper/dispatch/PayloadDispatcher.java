@@ -52,12 +52,14 @@ public final class PayloadDispatcher {
         Location sourceLocation = source.getLocation();
         World sourceWorld = sourceLocation != null ? sourceLocation.getWorld() : null;
         double radius = plugin.settings().broadcastRadius();
-        boolean sameWorldOnly = plugin.settings().sameWorldOnly() && sourceWorld != null;
         boolean requireCompanion = plugin.settings().requireCompanionChannel();
 
-        Collection<? extends Player> pool = sameWorldOnly
-                ? sourceWorld.getPlayers()
-                : Bukkit.getOnlinePlayers();
+        Collection<? extends Player> pool;
+        if (plugin.settings().sameWorldOnly() && sourceWorld != null) {
+            pool = sourceWorld.getPlayers();
+        } else {
+            pool = Bukkit.getOnlinePlayers();
+        }
 
         int sent = 0;
         int withChannel = 0;
