@@ -24,7 +24,8 @@ BetterDynFirework 2.2.0 发布包（支持 Minecraft 1.21.11 与 26.4）
    - 需要 Minecraft 26.4 + Fabric Loader >= 0.20.1 + Fabric API 0.169.4+26.4
 
 注意：
-- 两个客户端 jar 不要放进同一个 mods 文件夹（同一 mod id，仅按 MC 版本区分）。
+- 如 mods 文件夹中还有旧版 dynfirework-client-*.jar，请先删除/移走！旧 mod id 为 dynfirework，新版为 better_dynfirework；两者同时存在会导致 ParticleGroup Mixin 冲突并使客户端启动崩溃（2.2.0 起新版已声明不兼容旧 dynfirework，加载器会提前给出明确提示）。
+- 两个新版客户端 jar 不要放进同一个 mods 文件夹（同一 mod id，仅按 MC 版本区分）。
 - 插件与客户端 Mod 必须同时更新到 2.2.0：2.2.0 起插件通道命名空间改为 better_dynfirework:*，
   旧的 DynFireworkPaper 2.1.x + dynfirework-client 2.0.x 不能与 2.2.0 混用。
 - 客户端配置文件：.minecraft/config/better-dynfirework-client.json
@@ -47,5 +48,5 @@ debug (默认 false；设为 true 时每次广播在控制台打印发送统计)
 SHA-256
 -------
 879ec818bd361a51b9129b4aba594e627c3f3b48505cd5c2a23fa7a71a586e76  BetterDynFirework-2.2.0.jar
-1e42209d7b5c2b3b7bd95b5b18d6569acaddc0e2e94a0e5244e83a73b047a7bc  better-dynfirework-client-2.2.0-1.21.11.jar
-421542ce67b948a76f7ea334adaee413e46bd4a157afd0727a23472a6b4edaca  better-dynfirework-client-2.2.0-26.4.jar
+c815759daba9e02ee8091b69d6fb551f971cc96e06dbef3277b6b40da47e37fe  better-dynfirework-client-2.2.0-1.21.11.jar
+e09aa78508f7673b6be82744319783e70f84c2e72caf4465474f59ce7d2d219e  better-dynfirework-client-2.2.0-26.4.jar

@@ -34,7 +34,7 @@ public class BetterDynFireworkCommon implements ModInitializer {
     public void onInitialize() {
         LOGGER.info("===========================================");
         LOGGER.info("  BetterDynFirework Common Mod");
-        LOGGER.info("  Version: 2.0.0-SNAPSHOT");
+        LOGGER.info("  Version: 2.2.0");
         LOGGER.info("===========================================");
 
         registerPayloadTypes();

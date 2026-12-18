@@ -75,7 +75,7 @@ public class BetterDynFireworkClient implements ClientModInitializer {
     public void onInitializeClient() {
         LOGGER.info("===========================================");
         LOGGER.info("  BetterDynFirework Client Mod");
-        LOGGER.info("  Version: 2.0.0-SNAPSHOT");
+        LOGGER.info("  Version: 2.2.0");
         LOGGER.info("===========================================");
 
         registerParticleTypes();

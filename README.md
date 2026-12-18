@@ -86,7 +86,7 @@ BetterDynFirework/
    数据包内的 `/df*` 命令与插件 2.2.0 完全兼容；`world/datapacks/` 中同命名空间只保留一个数据包。
 4. 可选：在服务端执行 `/betterdynfirework status` 查看插件配置、已握手伴侣客户端数量与最近广播统计；`/betterdynfirework reload` 热重载配置。
 
-> **从旧版迁移**：2.2.0 起插件名、Java 包名、mod id 与插件通道命名空间统一为 `BetterDynFirework` / `com.betterdynfirework` / `better_dynfirework` / `better_dynfirework:*`，权限节点改为 `betterdynfirework.use`，管理命令为 `/betterdynfirework`。**`/df`、`/dfp`、`/dfparticle`、`/dfpbatch` 命令名保持不变**，因此旧数据包命令无需修改；但插件与客户端 Mod **必须同时升级到 2.2.0**，不能与旧版 `DynFireworkPaper 2.1.x` / `dynfirework-client 2.0.x` 混用。旧配置 `plugins/DynFirework/config.yml` 不会自动读取，请复制到 `plugins/BetterDynFirework/config.yml`。
+> **从旧版迁移**：2.2.0 起插件名、Java 包名、mod id 与插件通道命名空间统一为 `BetterDynFirework` / `com.betterdynfirework` / `better_dynfirework` / `better_dynfirework:*`，权限节点改为 `betterdynfirework.use`，管理命令为 `/betterdynfirework`。**升级客户端 Mod 时请先从 `mods/` 删除旧版 `dynfirework-client-2.0.0-*.jar`**（旧 mod id `dynfirework` 与新版同时存在会导致 `ParticleGroup` Mixin 冲突而崩溃；新版 `fabric.mod.json` 已声明 `breaks.dynfirework`，加载器会提前拦截并提示）。**`/df`、`/dfp`、`/dfparticle`、`/dfpbatch` 命令名保持不变**，因此旧数据包命令无需修改；但插件与客户端 Mod **必须同时升级到 2.2.0**，不能与旧版 `DynFireworkPaper 2.1.x` / `dynfirework-client 2.0.x` 混用。旧配置 `plugins/DynFirework/config.yml` 不会自动读取，请复制到 `plugins/BetterDynFirework/config.yml`。
 
 ---
 
@@ -210,9 +210,9 @@ python tools\adapt_datapack.py path\to\DynFirework\dist ..\dist-adapted-1.21.11 
 
 ```
 879ec818bd361a51b9129b4aba594e627c3f3b48505cd5c2a23fa7a71a586e76  release/BetterDynFirework-2.2.0.jar
-1e42209d7b5c2b3b7bd95b5b18d6569acaddc0e2e94a0e5244e83a73b047a7bc  release/better-dynfirework-client-2.2.0-1.21.11.jar
-421542ce67b948a76f7ea334adaee413e46bd4a157afd0727a23472a6b4edaca  release/better-dynfirework-client-2.2.0-26.4.jar
-279afa5545702294f601da51db1b3c49994bfed7b2cf581295e5058de2ec5872  release/BetterDynFirework-2.2.0-release.zip
+c815759daba9e02ee8091b69d6fb551f971cc96e06dbef3277b6b40da47e37fe  release/better-dynfirework-client-2.2.0-1.21.11.jar
+e09aa78508f7673b6be82744319783e70f84c2e72caf4465474f59ce7d2d219e  release/better-dynfirework-client-2.2.0-26.4.jar
+cf6a7b7654d4af9c3b480a6e6d137a35f53a2429dc68ddc69e58d3345accd61f  release/BetterDynFirework-2.2.0-release.zip
 ```
 
 ---
